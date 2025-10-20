@@ -24,3 +24,7 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.nav-links {
+  @apply px-3 py-2 rounded-full transition-colors bg-transparent hover:bg-red-800/40;
+}
