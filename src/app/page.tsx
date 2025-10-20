@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function Home() {
   return (
     <>
-      <main className="flex flex-col items-center justify-center min-h-screen container mx-auto w-[60%]">
+      <main className="flex flex-col items-center justify-center min-h-screen container mx-auto px-5 lg:w-[60%]">
         {/* Hero Section */}
         <section className="grid grid-cols-1 md:grid-cols-2 items-center gap-10">
           {/* Left side - profile image */}

@@ -26,10 +26,10 @@ const Navbar = () => {
   return (
     <nav className="sticky top-0 flex justify-center z-40">
       <section
-        className={`flex justify-center m-5 p-2 w-[20%] text-black dark:text-neutral-400 rounded-full transition-all duration-500
+        className={`flex justify-center m-5 p-2 w-[100%] lg:w-[26%] 2xl:w-[20%] text-black dark:text-neutral-300 rounded-full transition-all duration-500
         ${
           scrolled
-            ? "bg-neutral-200 dark:bg-neutral-800/60 backdrop-blur-xs"
+            ? "bg-neutral-200 dark:bg-neutral-800/60 backdrop-blur-sm"
             : "bg-transparent backdrop-blur-none"
         }`}
       >
