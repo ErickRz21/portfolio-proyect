@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #e0e2db;
   --foreground: #171717;
 }
 
@@ -14,7 +14,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #141041;
     --foreground: #ededed;
   }
 }
@@ -26,5 +26,13 @@ body {
 }
 
 .nav-links {
-  @apply px-3 py-2 rounded-full transition-colors bg-transparent hover:bg-red-800/40;
+  @apply rounded-full bg-transparent px-3 py-2 transition-colors hover:bg-red-800/40;
+}
+
+.btn-info {
+  @apply cursor-pointer rounded-full bg-[#1F1862] px-5 py-2 font-semibold text-white duration-200 hover:bg-indigo-900 dark:bg-[#9992DD];
+}
+
+body {
+  @apply text-[#1E1863] dark:text-[#F0EFFB];
 }

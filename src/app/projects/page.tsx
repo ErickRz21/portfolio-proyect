@@ -9,7 +9,7 @@ export default function Projects() {
       image: "/images/projects/weather.png",
       tech: ["React", "Vite", "Tailwind CSS"],
       github: "https://github.com/yourusername/weather-app",
-      demo: "https://weather-app-demo.netlify.app",
+      demo: "https://weatherarc.netlify.app/",
     },
     {
       title: "AI Face Recognition",
@@ -32,16 +32,16 @@ export default function Projects() {
 
   return (
     <>
-      <main className="container mx-auto px-5 md:w-[80%] py-20">
-        <h1 className="text-4xl font-bold text-center mb-12">My Projects</h1>
+      <main className="container mx-auto px-5 py-20 md:w-[80%]">
+        <h1 className="mb-12 text-center text-4xl font-bold">My Projects</h1>
 
-        <div className="grid gap-5 md:gap-10 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-1 md:grid-cols-2 md:gap-10 lg:grid-cols-3">
           {projects.map((project, index) => (
             <div
               key={index}
-              className="bg-white dark:bg-neutral-800 rounded-xl shadow hover:shadow-xl transition p-5 flex flex-col"
+              className="flex flex-col rounded-4xl bg-[#ECEDE8] p-5 dark:bg-indigo-950 dark:shadow-neutral-800"
             >
-              <div className="relative w-full h-48 rounded-lg overflow-hidden">
+              <div className="relative h-48 w-full overflow-hidden rounded-lg">
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -50,16 +50,14 @@ export default function Projects() {
                 />
               </div>
 
-              <h2 className="text-xl font-semibold mt-4">{project.title}</h2>
-              <p className="text-gray-600 dark:text-gray-300 mt-2 flex-grow">
-                {project.description}
-              </p>
+              <h2 className="mt-4 text-xl font-semibold">{project.title}</h2>
+              <p className="mt-2 flex-grow">{project.description}</p>
 
-              <div className="flex flex-wrap gap-2 mt-4">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="text-sm bg-red-700 text-white px-3 py-1 rounded-full"
+                    className="rounded-full bg-[#9992DD] px-3 py-1 text-sm"
                   >
                     {t}
                   </span>
@@ -71,7 +69,7 @@ export default function Projects() {
                   <a
                     href={project.github}
                     target="_blank"
-                    className="px-4 py-2 bg-neutral-900 text-white rounded hover:bg-neutral-700 transition"
+                    className="rounded bg-neutral-900 px-4 py-2 text-white transition hover:bg-neutral-700"
                   >
                     GitHub
                   </a>
@@ -80,7 +78,7 @@ export default function Projects() {
                   <a
                     href={project.demo}
                     target="_blank"
-                    className="px-4 py-2 border border-neutral-900 dark:border-white rounded hover:bg-neutral-900 hover:text-white transition"
+                    className="rounded border border-neutral-900 px-4 py-2 transition hover:bg-neutral-900 hover:text-white dark:border-white"
                   >
                     Live Demo
                   </a>

@@ -3,12 +3,12 @@ import Image from "next/image";
 export default function Home() {
   return (
     <>
-      <main className="flex flex-col items-center justify-center min-h-screen container mx-auto px-5 lg:w-[60%]">
+      <main className="container mx-auto flex min-h-screen flex-col items-center justify-center px-5 lg:w-[60%]">
         {/* Hero Section */}
-        <section className="grid grid-cols-1 md:grid-cols-2 items-center gap-10">
+        <section className="grid grid-cols-1 items-center gap-10 md:grid-cols-2">
           {/* Left side - profile image */}
           <div className="flex justify-center">
-            <div className="relative w-100 h-100 rounded-full overflow-hidden shadow-lg">
+            <div className="relative h-80 w-80 overflow-hidden rounded-full md:h-100 md:w-100">
               <Image
                 src="/profile.jpg"
                 alt="Profile photo"
@@ -20,19 +20,17 @@ export default function Home() {
 
           {/* Right side - text & buttons */}
           <div className="flex flex-col justify-center space-y-4 text-left">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white">
+            <h1 className="text-4xl font-bold dark:text-[#9992DD]">
               Hi, I’m Erick
             </h1>
-            <p className="text-gray-600 dark:text-gray-300 text-lg">
+            <p className="text-lg">
               A passionate software engineering graduate who loves building web
               apps and exploring AI-driven projects.
             </p>
 
             <div className="flex gap-4">
-              <button className="px-5 py-2 bg-red-700 text-white rounded-lg hover:bg-red-800 transition">
-                View Projects
-              </button>
-              <button className="px-5 py-2 border border-red-700 text-red-700 rounded-lg hover:bg-red-700 hover:text-white transition">
+              <button className="btn-info">View Projects</button>
+              <button className="btn-info text border border-[#141041] bg-transparent! text-black! hover:bg-[#1F1862]! hover:text-white! dark:border-[#9992DD] dark:text-white! dark:hover:bg-[#9992DD]!">
                 Contact Me
               </button>
             </div>
@@ -40,12 +38,12 @@ export default function Home() {
         </section>
 
         {/* Quick Intro */}
-        <section className="mt-24 text-gray-700 dark:text-gray-300 max-w-4xl mx-auto bg-neutral-900 p-8 rounded-4xl">
-          <h2 className="text-2xl font-semibold mb-4">What I Do</h2>
+        <section className="mx-auto mt-24 max-w-4xl rounded-4xl bg-[#ECEDE8] p-8 dark:bg-indigo-950">
+          <h2 className="mb-4 text-2xl font-semibold">What I Do</h2>
           <p>
             I specialize in creating interactive web apps using modern tools
             like
-            <span className="text-blue-500 font-medium">
+            <span className="font-medium text-blue-500">
               {" "}
               React, Next.js, and Tailwind CSS
             </span>

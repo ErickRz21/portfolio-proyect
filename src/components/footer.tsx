@@ -8,13 +8,13 @@ const Footer = () => {
   const currentYear = getCurrentYear();
   return (
     <>
-      <footer className="text-gray-900 dark:text-gray-300 py-8">
+      <footer className="py-8">
         <div className="flex flex-col items-center">
           {/* Grid for Socials & Contact */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 text-center max-w-xs w-full justify-items-center">
+          <div className="grid w-full max-w-xs grid-cols-1 justify-items-center gap-0 text-center sm:grid-cols-2">
             {/* Socials Column */}
             <div>
-              <h3 className="font-semibold mb-2">Socials</h3>
+              <h3 className="mb-2 font-semibold">Socials</h3>
               <ul className="space-y-1">
                 <li>
                   <a href="">LinkedIn</a>
@@ -27,7 +27,7 @@ const Footer = () => {
 
             {/* Contact Column */}
             <div>
-              <h3 className="font-semibold mb-2">Contact</h3>
+              <h3 className="mb-2 font-semibold">Contact</h3>
               <ul className="space-y-1">
                 <li>
                   <a href="mailto:example@gmail.com">Mail</a>
@@ -37,7 +37,7 @@ const Footer = () => {
           </div>
 
           {/* Copyright / Year */}
-          <p className="text-center mt-6 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
             &copy; {new Date().getFullYear()}. Who cares bruh
           </p>
         </div>

@@ -20,20 +20,21 @@ const Navbar = () => {
 
   const linkStyle = (path: string) =>
     `px-3 py-2 rounded-full transition-colors duration-300 ${
-      pathname === path ? "bg-red-800/60 text-white" : "hover:text-white"
+      pathname === path
+        ? "bg-white/60 dark:bg-[#231C73]/60 backdrop-blur-sm"
+        : ""
     }`;
 
   return (
-    <nav className="sticky top-0 flex justify-center z-40">
+    <nav className="sticky top-0 z-40 flex justify-center">
       <section
-        className={`flex justify-center m-5 p-2 w-[100%] lg:w-[26%] 2xl:w-[20%] text-black dark:text-neutral-300 rounded-full transition-all duration-500
-        ${
+        className={`m-5 flex w-[82%] justify-center rounded-full p-2 transition-all duration-500 lg:w-[26%] 2xl:w-[20%] ${
           scrolled
-            ? "bg-neutral-200 dark:bg-neutral-800/60 backdrop-blur-sm"
+            ? "bg-[#ECEDE8]/80 backdrop-blur-2xl dark:bg-[#191452]/80"
             : "bg-transparent backdrop-blur-none"
         }`}
       >
-        <ul className="flex gap-x-4 text-base font-semibold">
+        <ul className="flex gap-x-1 text-base font-semibold md:gap-x-4">
           <Link href="/" className={linkStyle("/")}>
             Home
           </Link>
