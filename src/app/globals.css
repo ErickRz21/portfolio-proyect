@@ -26,7 +26,7 @@ body {
 }
 
 .nav-links {
-  @apply rounded-full bg-transparent px-3 py-2 transition-colors hover:bg-red-800/40;
+  @apply rounded-full bg-transparent px-3 py-2 transition-colors;
 }
 
 .btn-info {

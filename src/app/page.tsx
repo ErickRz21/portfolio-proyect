@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -29,7 +30,11 @@ export default function Home() {
             </p>
 
             <div className="flex gap-4">
-              <button className="btn-info">View Projects</button>
+              <button className="btn-info">
+                <Link href="/projects">
+                  View Projects
+                </Link>
+              </button>
               <button className="btn-info text border border-[#141041] bg-transparent! text-black! hover:bg-[#1F1862]! hover:text-white! dark:border-[#9992DD] dark:text-white! dark:hover:bg-[#9992DD]!">
                 Contact Me
               </button>
