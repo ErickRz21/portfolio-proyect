@@ -29,13 +29,13 @@ export default function Home() {
               apps and exploring AI-driven projects.
             </p>
 
-            <div className="flex gap-4">
+            <div className="flex justify-center gap-2 lg:justify-start">
               <button className="btn-info">
-                <Link href="/projects">
-                  View Projects
-                </Link>
+                <Link href="/projects">View Projects</Link>
               </button>
-              <button className="btn-info text border border-[#141041] bg-transparent! text-black! hover:bg-[#1F1862]! hover:text-white! dark:border-[#9992DD] dark:text-white! dark:hover:bg-[#9992DD]!">
+              <button className="btn-info border border-[#141041] bg-transparent! text-black!
+              hover:bg-[#1F1862]! hover:text-white! dark:border-[#9992DD]
+              dark:text-white! dark:hover:bg-[#9992DD]!">
                 Contact Me
               </button>
             </div>
@@ -43,12 +43,12 @@ export default function Home() {
         </section>
 
         {/* Quick Intro */}
-        <section className="mx-auto mt-24 max-w-4xl rounded-4xl bg-[#ECEDE8] p-8 dark:bg-indigo-950">
+        <section className="text-box mt-24">
           <h2 className="mb-4 text-2xl font-semibold">What I Do</h2>
           <p>
             I specialize in creating interactive web apps using modern tools
             like
-            <span className="font-medium text-blue-500">
+            <span className="font-medium text-indigo-400">
               {" "}
               React, Next.js, and Tailwind CSS
             </span>

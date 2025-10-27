@@ -30,7 +30,7 @@ const Navbar = () => {
       <section
         className={`m-5 flex w-[82%] justify-center rounded-full p-2 transition-all duration-500 lg:w-[26%] 2xl:w-[20%] ${
           scrolled
-            ? "bg-[#ECEDE8]/80 backdrop-blur-2xl dark:bg-[#191452]/80"
+            ? "bg-[#ECEDE8]/80 backdrop-blur-sm dark:bg-[#191452]/80"
             : "bg-transparent backdrop-blur-none"
         }`}
       >

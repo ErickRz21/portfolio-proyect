@@ -33,6 +33,18 @@ body {
   @apply cursor-pointer rounded-full bg-[#1F1862] px-5 py-2 font-semibold text-white duration-200 hover:bg-indigo-900 dark:bg-[#9992DD];
 }
 
+.btn-preview {
+  @apply cursor-pointer rounded-full border border-[#141041] bg-transparent px-5 py-2 font-semibold text-black duration-200 hover:bg-[#1F1862] hover:text-white dark:text-white dark:hover:bg-[#9992DD];
+}
+
 body {
   @apply text-[#1E1863] dark:text-[#F0EFFB];
+}
+
+main {
+  @apply container mx-auto min-h-screen px-4 py-10 lg:w-[70%];
+}
+
+.text-box {
+  @apply mx-auto max-w-4xl rounded-4xl bg-[#ECEDE8] p-8 dark:bg-indigo-950;
 }
