@@ -37,50 +37,52 @@ export default function Projects() {
 
         <div className="grid gap-2 sm:grid-cols-1 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {projects.map((project, index) => (
-            <div
-              key={index}
-              className="flex flex-col rounded-4xl bg-[#ECEDE8] p-5 dark:bg-indigo-950 dark:shadow-neutral-800"
+            <a
+              href={project.demo} /* <-- USA LA VARIABLE */
+              key={index} /* <-- El key va en el elemento raíz */
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <div className="relative h-80 w-full overflow-hidden rounded-3xl">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              <div
+                key={index}
+                className="flex flex-col rounded-4xl bg-[#ECEDE8] p-5 duration-200 hover:shadow-xl dark:bg-indigo-950 dark:shadow-neutral-800"
+              >
+                <div className="relative h-80 w-full overflow-hidden rounded-3xl">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
 
-              <h2 className="mt-4 text-xl font-semibold">{project.title}</h2>
-              <p className="my-2 flex-grow">{project.description}</p>
+                <h2 className="mt-4 text-xl font-semibold">{project.title}</h2>
+                <p className="my-2 flex-grow">{project.description}</p>
 
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full bg-[#9992DD] px-3 py-1 text-sm"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full bg-[#9992DD] px-3 py-1 text-sm"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
 
-              <div className="mt-4 flex gap-4">
-                {project.github && (
-                  <a href={project.github} target="_blank" className="btn-info">
-                    GitHub
-                  </a>
-                )}
-                {project.demo && (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    className="btn-preview"
-                  >
-                    Live Demo
-                  </a>
-                )}
+                <div className="mt-4 flex gap-x-2">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      className="btn-info"
+                    >
+                      GitHub
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </main>

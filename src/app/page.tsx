@@ -9,7 +9,7 @@ export default function Home() {
         <section className="grid grid-cols-1 items-center gap-10 md:grid-cols-2">
           {/* Left side - profile image */}
           <div className="flex justify-center">
-            <div className="relative h-80 w-80 overflow-hidden rounded-full md:h-100 md:w-100">
+            <div className="relative h-80 w-80 overflow-hidden rounded-full shadow-xl md:h-100 md:w-100">
               <Image
                 src="/profile.jpg"
                 alt="Profile photo"
@@ -33,10 +33,8 @@ export default function Home() {
               <button className="btn-info">
                 <Link href="/projects">View Projects</Link>
               </button>
-              <button className="btn-info border border-[#141041] bg-transparent! text-black!
-              hover:bg-[#1F1862]! hover:text-white! dark:border-[#9992DD]
-              dark:text-white! dark:hover:bg-[#9992DD]!">
-                Contact Me
+              <button className="btn-info border border-[#141041] bg-transparent! text-black! hover:bg-[#1F1862]! hover:text-white! dark:border-[#9992DD] dark:text-white! dark:hover:bg-[#9992DD]!">
+                <Link href="/about">About Me</Link>
               </button>
             </div>
           </div>
@@ -52,7 +50,7 @@ export default function Home() {
               {" "}
               React, Next.js, and Tailwind CSS
             </span>
-            . I’m also deeply interested in AI — building projects that blend
+            . I’m also deeply interested in AI - building projects that blend
             creativity with intelligent automation.
           </p>
         </section>
