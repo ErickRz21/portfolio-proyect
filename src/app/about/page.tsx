@@ -14,6 +14,16 @@ export default function About() {
             creative ideas to life through code.
           </p>
         </section>
+        <section className="mx-auto max-w-4xl rounded-4xl bg-[#ECEDE8] p-8 dark:bg-indigo-950 my-4">
+          <p>
+            Beyond my professional pursuits, I am deeply fascinated by emerging
+            technologies and their potential to shape the future. I enjoy
+            exploring artificial intelligence, cloud computing, and open-source
+            projects. In my free time, I like contributing to coding
+            communities, learning new programming languages, and experimenting
+            with innovative frameworks to enhance my skills.
+          </p>
+        </section>
       </main>
     </>
   );

@@ -1,3 +1,5 @@
+"use client"
+
 import Image from "next/image";
 
 export default function Projects() {
@@ -37,15 +39,10 @@ export default function Projects() {
 
         <div className="grid gap-2 sm:grid-cols-1 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {projects.map((project, index) => (
-            <a
-              href={project.demo} /* <-- USA LA VARIABLE */
-              key={index} /* <-- El key va en el elemento raíz */
-              target="_blank"
-              rel="noopener noreferrer"
-            >
               <div
                 key={index}
-                className="flex flex-col rounded-4xl bg-[#ECEDE8] p-5 duration-200 hover:shadow-xl dark:bg-indigo-950 dark:shadow-neutral-800"
+                onClick={() => window.open(project.demo, "_blank")}
+                className="flex flex-col rounded-4xl cursor-pointer bg-[#ECEDE8] p-5 duration-200 hover:shadow-xl dark:bg-indigo-950 dark:shadow-neutral-800"
               >
                 <div className="relative h-80 w-full overflow-hidden rounded-3xl">
                   <Image
@@ -82,7 +79,6 @@ export default function Projects() {
                   )}
                 </div>
               </div>
-            </a>
           ))}
         </div>
       </main>
