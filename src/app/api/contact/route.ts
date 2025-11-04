@@ -12,7 +12,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true, contact });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: "Failed to save message" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to save message" },
+      { status: 500 },
+    );
   }
 }
 

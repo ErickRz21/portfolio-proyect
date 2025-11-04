@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Image from "next/image";
 
@@ -31,7 +31,6 @@ export default function Projects() {
       github: "https://github.com/yourusername/portfolio",
       demo: "https://yourportfolio.netlify.app",
     },
-    
   ];
 
   return (

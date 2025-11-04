@@ -48,3 +48,11 @@ main {
 .text-box {
   @apply mx-auto max-w-4xl rounded-4xl bg-[#ECEDE8] p-8 dark:bg-indigo-950;
 }
+
+.contact-box {
+  @apply rounded-2xl border p-3 focus:border-indigo-600 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-white;
+}
+
+.icons {
+  @apply duration-200 hover:scale-125 hover:text-indigo-600;
+}
