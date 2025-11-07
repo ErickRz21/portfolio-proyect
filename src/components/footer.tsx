@@ -46,7 +46,7 @@ const Footer = () => {
   return (
     <>
       <footer className="pb-10">
-        <div className="flex flex-col items-center px-5">
+        <div className="flex flex-col items-center px-4">
           <form onSubmit={handleSubmit} className="text-box w-full space-y-6">
             <h2 className="mb-4 text-center text-2xl font-semibold">
               Let's Collaborate
