@@ -53,7 +53,7 @@ const Footer = () => {
             </h2>
 
             <div className="flex flex-col">
-              <label htmlFor="name" className="mb-1 font-medium">
+              <label htmlFor="name" className="mb-1">
                 Name
               </label>
               <input
@@ -69,7 +69,7 @@ const Footer = () => {
             </div>
 
             <div className="flex flex-col">
-              <label htmlFor="email" className="mb-1 font-medium">
+              <label htmlFor="email" className="mb-1">
                 Email
               </label>
               <input
@@ -85,7 +85,7 @@ const Footer = () => {
             </div>
 
             <div className="flex flex-col">
-              <label htmlFor="details" className="mb-1 font-medium">
+              <label htmlFor="details" className="mb-1">
                 Project or Idea Details
               </label>
               <textarea
@@ -109,8 +109,7 @@ const Footer = () => {
             {status && <p className="text-center text-sm">{status}</p>}
           </form>
 
-          <section className="my-6 text-center">
-            <h1 className="mb-4 text-center text-2xl font-semibold">Socials</h1>
+          <section className="my-8 text-center">
             <div className="flex justify-center space-x-3 text-2xl">
               <a href="https://github.com/ErickRz21" className="icons">
                 <FontAwesomeIcon icon={faGithub} />
