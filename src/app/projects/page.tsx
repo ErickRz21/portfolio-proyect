@@ -10,7 +10,7 @@ export default function Projects() {
         "A React + OpenWeather API app showing real-time weather updates with location-based search.",
       image: "/weatherApp.jpg",
       tech: ["React", "Vite", "Tailwind CSS"],
-      github: "https://github.com/yourusername/weather-app",
+      github: "https://github.com/ErickRz21/weatherAPI",
       demo: "https://weatherarc.netlify.app/",
     },
     {
@@ -23,13 +23,13 @@ export default function Projects() {
       demo: "https://poke-api-topaz.vercel.app/",
     },
     {
-      title: "Portfolio Website",
+      title: "Movie Searcher",
       description:
-        "Personal portfolio built with Astro and Tailwind, showcasing projects and skills.",
-      image: "/images/projects/portfolio.png",
-      tech: ["Astro", "Tailwind CSS", "TypeScript"],
-      github: "https://github.com/yourusername/portfolio",
-      demo: "https://yourportfolio.netlify.app",
+        "Web page made in plain html and css to browse detailed information about movies.",
+      image: "/movieSearch.jpg",
+      tech: ["HTML", "CSS", "JavaScript"],
+      github: "https://github.com/ErickRz21/BuscadorPeliculas",
+      demo: "https://moviesearchys.netlify.app/",
     },
   ];
 
@@ -70,7 +70,13 @@ export default function Projects() {
 
               <div className="mt-4 flex gap-x-2">
                 {project.github && (
-                  <a href={project.github} target="_blank" className="btn-info">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-info"
+                    onClick={(e) => e.stopPropagation()} // prevents parent click
+                  >
                     GitHub
                   </a>
                 )}
