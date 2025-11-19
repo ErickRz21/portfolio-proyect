@@ -43,7 +43,7 @@ export default function Projects() {
             <div
               key={index}
               onClick={() => window.open(project.demo, "_blank")}
-              className="flex cursor-pointer flex-col rounded-4xl bg-[#ECEDE8] p-5 duration-200 hover:shadow-xl dark:bg-indigo-950 dark:shadow-neutral-800"
+              className="flex cursor-pointer flex-col rounded-4xl bg-[#ECEDE8] p-5 duration-200 hover:shadow-xl dark:bg-indigo-950 dark:shadow-indigo-900"
             >
               <div className="relative h-80 w-full overflow-hidden rounded-3xl">
                 <Image

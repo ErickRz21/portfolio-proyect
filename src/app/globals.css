@@ -50,7 +50,8 @@ main {
 }
 
 .contact-box {
-  @apply rounded-2xl p-3 bg-[#e0e2db] focus:bg-neutral-300 duration-300 outline-none shadow-inner;
+  @apply rounded-2xl p-3 bg-[#e0e2db] dark:bg-indigo-900 focus:bg-neutral-300 
+  dark:focus:bg-indigo-800 duration-300 outline-none shadow-inner dark:focus:shadow-indigo-600;
 }
 
 .icons {
