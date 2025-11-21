@@ -1,15 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
 
-function getCurrentYear() {
-  const date = new Date();
-  const year = date.getFullYear();
-  return year;
-}
 
 const Footer = () => {
   const [formData, setFormData] = useState({
@@ -18,6 +13,18 @@ const Footer = () => {
     details: "",
   });
   const [status, setStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Auto-clear status messages after 3 seconds
+  useEffect(() => {
+    if (status === "success" || status === "error") {
+      const timer = setTimeout(() => {
+        setStatus("");
+      }, 3000);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [status]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -27,6 +34,7 @@ const Footer = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
     setStatus("Sending...");
 
     const res = await fetch("/api/contact", {
@@ -36,11 +44,12 @@ const Footer = () => {
     });
 
     if (res.ok) {
-      setStatus("Message sent successfully!");
+      setStatus("success");
       setFormData({ name: "", email: "", details: "" });
     } else {
-      setStatus("Something went wrong. Please try again.");
+      setStatus("error");
     }
+    setIsSubmitting(false);
   };
 
   return (
@@ -101,12 +110,30 @@ const Footer = () => {
             </div>
 
             <section className="flex justify-center">
-              <button type="submit" className="btn-info py-3!">
-                Send Message
+              <button 
+                type="submit" 
+                className="btn-info py-3!" 
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Sending..." : "Send"}
               </button>
             </section>
 
-            {status && <p className="text-center text-sm">{status}</p>}
+            {status === "success" && (
+              <p className="text-center text-sm text-green-600 dark:text-green-400">
+                Message sent successfully!
+              </p>
+            )}
+            {status === "error" && (
+              <p className="text-center text-sm text-red-600 dark:text-red-400">
+                Something went wrong. Please try again.
+              </p>
+            )}
+            {status === "Sending..." && (
+              <p className="text-center text-sm text-gray-600 dark:text-gray-400">
+                Sending...
+              </p>
+            )}
           </form>
 
           <section className="my-8 text-center">
