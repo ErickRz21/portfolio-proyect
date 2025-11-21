@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 export default function Projects() {
   const projects = [
@@ -33,6 +34,13 @@ export default function Projects() {
     },
   ];
 
+  // Create refs for each project card
+  const card1Ref = useScrollAnimation<HTMLDivElement>({ translateY: 60, delay: 0 });
+  const card2Ref = useScrollAnimation<HTMLDivElement>({ translateY: 60, delay: 100 });
+  const card3Ref = useScrollAnimation<HTMLDivElement>({ translateY: 60, delay: 200 });
+
+  const cardRefs = [card1Ref, card2Ref, card3Ref];
+
   return (
     <>
       <main>
@@ -42,15 +50,16 @@ export default function Projects() {
           {projects.map((project, index) => (
             <div
               key={index}
+              ref={cardRefs[index]}
               onClick={() => window.open(project.demo, "_blank")}
-              className="flex cursor-pointer flex-col rounded-4xl bg-[#ECEDE8] p-5 duration-200 hover:shadow-xl dark:bg-indigo-950 dark:shadow-indigo-900"
+              className="group flex cursor-pointer flex-col rounded-4xl bg-[#ECEDE8] p-5 transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl dark:bg-indigo-950 dark:shadow-indigo-900 dark:hover:shadow-indigo-800"
             >
               <div className="relative h-80 w-full overflow-hidden rounded-3xl">
                 <Image
                   src={project.image}
                   alt={project.title}
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
 
@@ -61,7 +70,7 @@ export default function Projects() {
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full bg-[#9992DD] px-3 py-1 text-sm"
+                    className="rounded-full bg-[#9992DD] px-3 py-1 text-sm transition-transform duration-200 hover:scale-105"
                   >
                     {t}
                   </span>
@@ -74,7 +83,7 @@ export default function Projects() {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-info"
+                    className="btn-info transition-transform duration-300 hover:scale-105"
                     onClick={(e) => e.stopPropagation()} // prevents parent click
                   >
                     GitHub

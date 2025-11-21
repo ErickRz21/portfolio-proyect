@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import anime from "animejs";
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -18,8 +19,20 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Animate nav links on mount
+  useEffect(() => {
+    anime({
+      targets: ".nav-link",
+      opacity: [0, 1],
+      translateY: [-10, 0],
+      delay: anime.stagger(80),
+      duration: 600,
+      easing: "easeOutCubic",
+    });
+  }, []);
+
   const linkStyle = (path: string) =>
-    `px-3 py-2 rounded-full transition-colors duration-300 ${
+    `nav-link px-3 py-2 rounded-full transition-all duration-300 hover:scale-105 ${
       pathname === path
         ? "bg-white/60 dark:bg-[#231C73]/60 backdrop-blur-sm"
         : ""

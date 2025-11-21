@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faSquareLinkedin } from "@fortawesome/free-brands-svg-icons";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 
 const Footer = () => {
@@ -14,6 +15,22 @@ const Footer = () => {
   });
   const [status, setStatus] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Scroll animations for footer sections
+  const formRef = useScrollAnimation<HTMLFormElement>({
+    translateY: 100,
+    duration: 1200,
+    easing: "easeOutElastic(1, .6)",
+    threshold: 0.01,
+  });
+
+  const socialRef = useScrollAnimation<HTMLElement>({
+    translateY: 80,
+    duration: 1000,
+    easing: "easeOutElastic(1, .6)",
+    delay: 200,
+    threshold: 0.01,
+  });
 
   // Auto-clear status messages after 3 seconds
   useEffect(() => {
@@ -56,7 +73,7 @@ const Footer = () => {
     <>
       <footer className="pb-10">
         <div className="flex flex-col items-center px-4">
-          <form onSubmit={handleSubmit} className="text-box w-full space-y-6">
+          <form ref={formRef} onSubmit={handleSubmit} className="text-box w-full space-y-6">
             <h2 className="mb-4 text-center text-2xl font-semibold">
               Let's Collaborate
             </h2>
@@ -73,7 +90,7 @@ const Footer = () => {
                 onChange={handleChange}
                 placeholder="Your name here"
                 required
-                className="contact-box"
+                className="contact-box transition-all duration-300 focus:scale-[1.02] focus:shadow-lg"
               />
             </div>
 
@@ -89,7 +106,7 @@ const Footer = () => {
                 onChange={handleChange}
                 placeholder="you@example.com"
                 required
-                className="contact-box"
+                className="contact-box transition-all duration-300 focus:scale-[1.02] focus:shadow-lg"
               />
             </div>
 
@@ -105,14 +122,14 @@ const Footer = () => {
                 onChange={handleChange}
                 placeholder="Tell me about your project or idea..."
                 required
-                className="contact-box"
+                className="contact-box transition-all duration-300 focus:scale-[1.02] focus:shadow-lg"
               ></textarea>
             </div>
 
             <section className="flex justify-center">
               <button 
                 type="submit" 
-                className="btn-info py-3!" 
+                className="btn-info py-3! transition-all duration-300 hover:scale-105 hover:shadow-lg" 
                 disabled={isSubmitting}
               >
                 {isSubmitting ? "Sending..." : "Send"}
@@ -136,12 +153,12 @@ const Footer = () => {
             )}
           </form>
 
-          <section className="my-8 text-center">
+          <section ref={socialRef} className="my-8 text-center">
             <div className="flex justify-center space-x-3 text-2xl">
-              <a href="https://github.com/ErickRz21" className="icons">
+              <a href="https://github.com/ErickRz21" className="icons transition-transform duration-300 hover:rotate-12 hover:scale-110">
                 <FontAwesomeIcon icon={faGithub} />
               </a>
-              <a href="" className="icons">
+              <a href="" className="icons transition-transform duration-300 hover:rotate-12 hover:scale-110">
                 <FontAwesomeIcon icon={faSquareLinkedin} />
               </a>
             </div>

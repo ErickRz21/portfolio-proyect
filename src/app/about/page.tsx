@@ -1,9 +1,28 @@
+"use client";
+
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+
 export default function About() {
+  const section1Ref = useScrollAnimation<HTMLElement>({
+    translateX: -50,
+    translateY: 0,
+    duration: 800,
+  });
+
+  const section2Ref = useScrollAnimation<HTMLElement>({
+    translateX: 50,
+    translateY: 0,
+    duration: 800,
+  });
+
   return (
     <>
       <main>
         <h1 className="mb-12 text-center text-4xl font-bold">About Me</h1>
-        <section className="mx-auto max-w-4xl rounded-4xl bg-[#ECEDE8] p-8 dark:bg-indigo-950">
+        <section
+          ref={section1Ref}
+          className="mx-auto max-w-4xl rounded-4xl bg-[#ECEDE8] p-8 dark:bg-indigo-950"
+        >
           <p>
             I hold a bachelor's degree in Software Engineering, where I
             developed a strong foundation in designing and building innovative
@@ -14,7 +33,10 @@ export default function About() {
             creative ideas to life through code.
           </p>
         </section>
-        <section className="mx-auto my-4 max-w-4xl rounded-4xl bg-[#ECEDE8] p-8 dark:bg-indigo-950">
+        <section
+          ref={section2Ref}
+          className="mx-auto my-4 max-w-4xl rounded-4xl bg-[#ECEDE8] p-8 dark:bg-indigo-950"
+        >
           <p>
             Beyond my professional pursuits, I am deeply fascinated by emerging
             technologies and their potential to shape the future. I enjoy
